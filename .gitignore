@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.python-version
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Env / secrets
+.env
+.env.local
+
+# Local data
+data/.chroma/
+data/.cache/
+data/knowledge/*.pdf
+!data/knowledge/manifest.md
+data/screenshots/*
+!data/screenshots/.gitkeep
+data/drawings/*
+!data/drawings/.gitkeep
+
+# Vendor (cloned at make time)
+vendor/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

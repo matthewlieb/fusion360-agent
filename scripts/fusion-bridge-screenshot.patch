@@ -1,0 +1,15 @@
+diff --git a/fusion-addin/FusionMCPBridge/FusionMCPBridge.py b/fusion-addin/FusionMCPBridge/FusionMCPBridge.py
+index cb4dc66..a58cc3d 100644
+--- a/fusion-addin/FusionMCPBridge/FusionMCPBridge.py
++++ b/fusion-addin/FusionMCPBridge/FusionMCPBridge.py
+@@ -270,7 +270,9 @@ def _handle_screenshot(app: adsk.core.Application, body: dict) -> dict:
+     tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
+     tmp.close()
+     try:
+-        ok = vp.saveAsImageFileWithOptions(tmp.name, width, height, True)
++        # saveAsImageFileWithOptions(name, w, h, antialias) errors on this Fusion build
++        # ("ASM_PATH_TANGENT" / signature mismatch). The 3-arg saveAsImageFile is stable.
++        ok = vp.saveAsImageFile(tmp.name, width, height)
+         if not ok:
+             return {"error": "Failed to save screenshot"}
+         with open(tmp.name, "rb") as f:
